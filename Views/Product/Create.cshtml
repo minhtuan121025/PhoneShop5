@@ -1,0 +1,63 @@
+@model PhoneShop.Models.Product
+@{
+    ViewBag.Title = "Them san pham moi";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="admin-wrapper">
+    <aside class="admin-sidebar">
+        <div class="admin-sidebar-title">Quan tri</div>
+        <a href="@Url.Action("Index","Product")" class="sidebar-link"><i class="fa fa-mobile-screen-button"></i> San pham</a>
+    </aside>
+    <div class="admin-main">
+        <div class="page-title-bar">
+            <div>
+                <div class="page-title">Them san pham moi</div>
+                <div class="breadcrumb"><a href="@Url.Action("Index","Product")">San pham</a> / Them moi</div>
+            </div>
+        </div>
+        @using (Html.BeginForm("Create","Product",FormMethod.Post,new{enctype="multipart/form-data",@class="form-card"}))
+        {
+            @Html.AntiForgeryToken()
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">Ten san pham *</label>
+                    @Html.TextBoxFor(m=>m.ProductName,new{@class="form-control",placeholder="Nhap ten san pham"})
+                    @Html.ValidationMessageFor(m=>m.ProductName,"",new{@class="field-error"})
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Loai san pham</label>
+                    @Html.DropDownList("ProductType",(SelectList)ViewBag.ProductTypes,"-- Chon loai --",new{@class="form-control"})
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">Gia ban *</label>
+                    @Html.TextBoxFor(m=>m.Price,new{@class="form-control",placeholder="0",type="number",min="0"})
+                    @Html.ValidationMessageFor(m=>m.Price,"",new{@class="field-error"})
+                </div>
+                <div class="form-group">
+                    <label class="form-label">So luong *</label>
+                    @Html.TextBoxFor(m=>m.Quantity,new{@class="form-control",type="number",min="0"})
+                    @Html.ValidationMessageFor(m=>m.Quantity,"",new{@class="field-error"})
+                </div>
+            </div>
+            <div class="form-group" style="max-width:280px">
+                <label class="form-label">Don vi</label>
+                @Html.TextBoxFor(m=>m.Unit,new{@class="form-control",placeholder="Chiec, Cai..."})
+            </div>
+            <div class="form-group">
+                <label class="form-label">Mo ta</label>
+                @Html.TextAreaFor(m=>m.Description,new{@class="form-control",placeholder="Mo ta san pham..."})
+            </div>
+            <div class="form-group">
+                <label class="form-label">Anh san pham</label>
+                <input type="file" name="imageFile" id="imageFile" class="form-control" accept="image/*" style="padding:8px">
+                <div class="img-preview-wrap"><img id="img-preview" style="display:none" /></div>
+            </div>
+            <div style="display:flex;gap:12px;margin-top:8px">
+                <button type="submit" class="btn btn-primary"><i class="fa fa-floppy-disk"></i> Luu san pham</button>
+                <a href="@Url.Action("Index","Product")" class="btn btn-secondary"><i class="fa fa-arrow-left"></i> Quay lai</a>
+            </div>
+        }
+    </div>
+</div>

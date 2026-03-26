@@ -1,0 +1,96 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewBag.Title - PhoneShop</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/wwwroot/css/site.css" />
+    @RenderSection("styles", required: false)
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <a class="nav-brand" href="@Url.Action("Index","Home")">
+            <i class="fa-solid fa-mobile-screen-button"></i>
+            <span>Phone<strong>Shop</strong></span>
+        </a>
+        <div class="nav-links">
+            <a href="@Url.Action("Index","Home")"><i class="fa fa-home"></i> Trang chủ</a>
+            <a href="@Url.Action("SmartSearch","AI")" style="color:#ff6b35">
+                <i class="fa fa-magnifying-glass-chart"></i> AI Search
+            </a>
+            <a href="@Url.Action("Chatbot","AI")">
+                <i class="fa fa-robot"></i> Tư vấn AI
+            </a>
+        </div>
+        <div class="nav-auth">
+            @if (Session["Username"] == null)
+            {
+                <a href="@Url.Action("Login","Account")" class="btn-nav btn-login">Đăng nhập</a>
+                <a href="@Url.Action("Register","Account")" class="btn-nav btn-register">Đăng ký</a>
+            }
+            @if (Session["Username"] != null)
+            {
+                <span class="nav-user"><i class="fa fa-user-circle"></i> @Session["FullName"]</span>
+                <a href="@Url.Action("Logout","Account")" class="btn-nav btn-logout"><i class="fa fa-right-from-bracket"></i></a>
+            }
+            @if (string.Equals(Session["Role"], "Admin"))
+            {
+                <a href="@Url.Action("Index","Product")" class="btn-nav btn-admin"><i class="fa fa-shield-halved"></i> Quản trị</a>
+            }
+        </div>
+    </div>
+</nav>
+
+<main class="main-content">
+    @if (TempData["Success"] != null)
+    {
+        <div class="toast toast-success" id="globalToast">
+            <i class="fa fa-circle-check"></i> @TempData["Success"]
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="toast toast-error" id="globalToast">
+            <i class="fa fa-circle-xmark"></i> @TempData["Error"]
+        </div>
+    }
+    @RenderBody()
+</main>
+
+<footer class="footer">
+    <p>
+        <i class="fa-solid fa-mobile-screen-button"></i>
+        <strong>PhoneShop</strong> &copy; 2026 &mdash;
+        Website bán điện thoại chính hãng
+        &nbsp;|&nbsp;
+        <a href="@Url.Action("Chatbot","AI")" style="color:#ff6b35">
+            <i class="fa fa-robot"></i> AI Assistant
+        </a>
+    </p>
+</footer>
+
+<div id="chatBubble" onclick="window.location='@Url.Action("Chatbot","AI")'"
+     style="position:fixed;bottom:28px;right:28px;width:56px;height:56px;
+            background:linear-gradient(135deg,#ff6b35,#ff8c00);
+            border-radius:50%;display:flex;align-items:center;justify-content:center;
+            cursor:pointer;box-shadow:0 4px 20px rgba(255,107,53,.5);z-index:999">
+    <i class="fa fa-robot" style="color:#fff;font-size:1.4rem"></i>
+    <div style="position:absolute;top:-8px;right:-4px;background:#e74c3c;color:#fff;
+                border-radius:50%;width:20px;height:20px;font-size:.65rem;font-weight:800;
+                display:flex;align-items:center;justify-content:center">AI</div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="~/wwwroot/js/site.js"></script>
+@RenderSection("scripts", required: false)
+<script>
+    setTimeout(function(){var t=document.getElementById("globalToast");if(t)t.style.opacity="0";},3500);
+</script>
+</body>
+</html>

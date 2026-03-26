@@ -1,0 +1,50 @@
+﻿@model PhoneShop.Models.Product
+@{
+    ViewBag.Title = Model.ProductName;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    string typeName = Model.TypeName != null ? Model.TypeName : "Điện thoại";
+    string unit = Model.Unit != null ? Model.Unit : "chiếc";
+    string desc = !string.IsNullOrEmpty(Model.Description) ? Model.Description : "Chưa có mô tả";
+}
+
+<div style="max-width:1100px;margin:0 auto;padding:24px">
+    <div class="breadcrumb" style="margin-bottom:20px">
+        <a href="@Url.Action("Index","Home")">Trang chủ</a> /
+        @typeName / @Model.ProductName
+    </div>
+
+    <div class="product-detail-grid" style="margin:0">
+        <div class="detail-img-box">
+            @if (!string.IsNullOrEmpty(Model.PathImage))
+            {
+                <img src="@Model.PathImage" alt="@Model.ProductName"
+                     onerror="this.style.display='none';document.getElementById('noimg2').style.display='block'" />
+                <i id="noimg2" class="fa fa-mobile-screen-button" style="font-size:5rem;color:#6b6f8e;display:none"></i>
+            }
+            else
+            {
+                <i class="fa fa-mobile-screen-button" style="font-size:5rem;color:#6b6f8e"></i>
+            }
+        </div>
+
+        <div class="detail-info">
+            <span class="detail-badge">@typeName</span>
+            <h1>@Model.ProductName</h1>
+            <div class="detail-price">@Model.Price.ToString("N0")&#8363;</div>
+            <div class="detail-meta">
+                <span><i class="fa fa-box"></i> Còn @Model.Quantity @unit</span>
+                <span><i class="fa fa-shield-halved" style="color:#2ec27e"></i> Chính hãng</span>
+                <span><i class="fa fa-truck" style="color:#4f9eff"></i> Giao hàng toàn quốc</span>
+            </div>
+            <div class="detail-desc">@desc</div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap">
+                <button class="btn btn-primary" style="padding:13px 28px;font-size:1rem">
+                    <i class="fa fa-cart-plus"></i> Thêm vào giỏ
+                </button>
+                <a href="@Url.Action("Index","Home")" class="btn btn-secondary">
+                    <i class="fa fa-arrow-left"></i> Tiếp tục mua
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

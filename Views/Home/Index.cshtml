@@ -1,0 +1,103 @@
+﻿@model PhoneShop.Models.PagedResult<PhoneShop.Models.Product>
+@{
+    ViewBag.Title = "PhoneShop - Điện thoại chính hãng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var types = ViewBag.ProductTypes as List<PhoneShop.Models.ProductType>;
+    int? currentType = ViewBag.CurrentType as int?;
+    string currentSearch = Model.SearchTerm != null ? Model.SearchTerm : "";
+}
+
+<section class="hero">
+    <div class="hero-inner">
+        <h1>Điện thoại <span>chính hãng</span><br/>giá tốt nhất thị trường</h1>
+        <p>Ngàn mẫu iPhone, Samsung, Xiaomi &amp; nhiều hơn nữa</p>
+        <form method="get" action="@Url.Action("Index","Home")">
+            <div class="hero-search">
+                <input type="text" name="search" value="@currentSearch" placeholder="Tìm điện thoại bạn muốn..." />
+                <button type="submit"><i class="fa fa-search"></i> Tìm kiếm</button>
+            </div>
+        </form>
+    </div>
+</section>
+
+<section class="shop-section" id="products">
+    <div class="section-header">
+        <div class="section-title">Sản phẩm <span>nổi bật</span></div>
+        <span style="font-size:.85rem;color:#6b6f8e">@Model.TotalRecords sản phẩm</span>
+    </div>
+
+    <div class="filter-tabs">
+        <a href="?search=@currentSearch" class="filter-tab @(currentType == null ? "active" : "")">Tất cả</a>
+        @if (types != null)
+        {
+            foreach (var t in types)
+            {
+                string ac = currentType.HasValue && currentType.Value == t.ProductTypeID ? "active" : "";
+                <a href="?search=@currentSearch&type=@t.ProductTypeID" class="filter-tab @ac">@t.TypeName</a>
+            }
+        }
+    </div>
+
+    <div class="product-grid">
+        @foreach (var p in Model.Items)
+        {
+            string tn = p.TypeName != null ? p.TypeName : "Điện thoại";
+            string unit = p.Unit != null ? p.Unit : "chiếc";
+            <a href="@Url.Action("ProductDetail","Home",new{id=p.ProductID})" class="product-card">
+                <div class="product-card-img">
+                    @if (!string.IsNullOrEmpty(p.PathImage))
+                    {
+                        <img src="@p.PathImage" alt="@p.ProductName"
+                             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+                        <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center">
+                            <i class="fa fa-mobile-screen-button" style="font-size:3rem;color:#6b6f8e"></i>
+                        </div>
+                    }
+                    else
+                    {
+                        <i class="fa fa-mobile-screen-button"></i>
+                    }
+                </div>
+                <div class="product-card-body">
+                    <div class="product-card-type">@tn</div>
+                    <div class="product-card-name">@p.ProductName</div>
+                    <div class="product-card-price">@p.Price.ToString("N0")&#8363;</div>
+                    <div class="product-card-stock">
+                        <i class="fa fa-box" style="font-size:.7rem"></i> Còn @p.Quantity @unit
+                    </div>
+                </div>
+            </a>
+        }
+    </div>
+
+    @if (Model.Items.Count == 0)
+    {
+        <div style="text-align:center;padding:80px 0;color:#6b6f8e">
+            <i class="fa fa-box-open" style="font-size:3rem;display:block;margin-bottom:16px"></i>
+            <p>Không tìm thấy sản phẩm nào phù hợp</p>
+        </div>
+    }
+
+    @if (Model.TotalPages > 1)
+    {
+        <div class="pagination">
+            @if (Model.HasPrevious)
+            {
+                <a class="page-btn" href="?page=@(Model.PageNumber-1)&search=@currentSearch&type=@currentType">
+                    <i class="fa fa-chevron-left"></i>
+                </a>
+            }
+            @for (int i = Math.Max(1,Model.PageNumber-2); i <= Math.Min(Model.TotalPages,Model.PageNumber+2); i++)
+            {
+                string ap = i == Model.PageNumber ? "active" : "";
+                <a class="page-btn @ap" href="?page=@i&search=@currentSearch&type=@currentType">@i</a>
+            }
+            @if (Model.HasNext)
+            {
+                <a class="page-btn" href="?page=@(Model.PageNumber+1)&search=@currentSearch&type=@currentType">
+                    <i class="fa fa-chevron-right"></i>
+                </a>
+            }
+        </div>
+    }
+</section>
